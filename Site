@@ -1,0 +1,146 @@
+import React, { useEffect, useState } from "react";
+
+export default function HomePage() {
+  const [formSent, setFormSent] = useState(false);
+
+  const handleSmoothScroll = (e, targetId) => {
+    e.preventDefault();
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach((section) => {
+      section.style.opacity = 0;
+      section.style.transform = 'translateY(30px)';
+      section.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+      observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormSent(true);
+    setTimeout(() => setFormSent(false), 4000);
+  };
+
+  return (
+    <div style={{ fontFamily: 'sans-serif', backgroundColor: '#f0f8f5', backgroundImage: 'url(https://www.transparenttextures.com/patterns/green-dust-and-scratches.png)', backgroundRepeat: 'repeat', color: '#374151', margin: 0 }}>
+      <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', backgroundColor: 'rgba(255,255,255,0.9)', boxShadow: '0 2px 5px rgba(0,0,0,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 2rem', zIndex: 100 }}>
+        <h2 style={{ color: '#2d6a4f', margin: 0 }}>Équin'& Sens</h2>
+        <div style={{ display: 'flex', gap: '1.5rem' }}>
+          {['Accueil', 'Nos Valeurs', 'Nos Activités', 'Galerie', 'Contact'].map((link, i) => (
+            <a
+              key={i}
+              href={`#${link.replace(/ /g, '').toLowerCase()}`}
+              onClick={(e) => handleSmoothScroll(e, link.replace(/ /g, '').toLowerCase())}
+              style={{ color: '#1b4332', textDecoration: 'none', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer' }}
+            >
+              {link}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section id="accueil" style={{ height: '90vh', backgroundImage: 'url(https://images.unsplash.com/photo-1500530855697-b586d89ba3ee)', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', position: 'relative', marginTop: '70px' }}>
+        <div style={{ backgroundColor: 'rgba(0,0,0,0.4)', position: 'absolute', inset: 0 }}></div>
+        <h1 style={{ color: 'white', fontSize: '3rem', zIndex: 10 }}>Équin'& Sens</h1>
+        <p style={{ color: 'white', fontSize: '1.2rem', marginTop: '1rem', zIndex: 10 }}>À la rencontre de soi, au rythme du cheval et de la nature.</p>
+        <button style={{ marginTop: '2rem', padding: '0.8rem 1.5rem', backgroundColor: '#b7e4c7', border: 'none', borderRadius: '6px', cursor: 'pointer', zIndex: 10 }}>Découvrir nos activités</button>
+      </section>
+
+      <section id="nosvaleurs" style={{ padding: '4rem 1rem', textAlign: 'center' }}>
+        <h2 style={{ fontSize: '2rem', marginBottom: '2rem' }}>Nos Valeurs</h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.5rem' }}>
+          {[
+            { img: 'https://images.unsplash.com/photo-1517849845537-4d257902454a', title: 'Bien-être animal', text: 'Respect, écoute et liberté du cheval au cœur de nos pratiques.' },
+            { img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470', title: 'Nature', text: 'Une immersion dans un environnement préservé et ressourçant.' },
+            { img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e', title: 'Partage', text: 'Créer du lien entre humains et animaux à travers des expériences vécues.' },
+            { img: 'https://images.unsplash.com/photo-1533240431035-4f9f0bde1c89', title: 'Accompagnement', text: 'Des activités adaptées à chacun, dans la bienveillance et le respect du rythme individuel.' }
+          ].map((valeur, i) => (
+            <div key={i} style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '10px', width: '260px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
+              <img src={valeur.img} alt={valeur.title} style={{ width: '100%', height: '150px', objectFit: 'cover', borderRadius: '6px', marginBottom: '0.8rem' }} />
+              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>{valeur.title}</h3>
+              <p style={{ fontSize: '0.9rem', color: '#6b7280' }}>{valeur.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="nosactivites" style={{ backgroundColor: '#d8f3dc', padding: '4rem 1rem', textAlign: 'center' }}>
+        <h2 style={{ fontSize: '2rem', marginBottom: '2rem' }}>Nos Activités</h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.5rem' }}>
+          {[
+            { img: 'https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13', title: 'Randonnées à cheval', desc: 'Balades et randonnées pour tous niveaux, au rythme du vivant.' },
+            { img: 'https://images.unsplash.com/photo-1593349480506-8433634cdc7a', title: 'Équithérapie', desc: 'Un accompagnement thérapeutique par la relation au cheval.' },
+            { img: 'https://images.unsplash.com/photo-1570197788417-0e82375c9375', title: 'Ferme pédagogique', desc: 'Découverte du monde animal et sensibilisation à la nature.' }
+          ].map((act, i) => (
+            <div key={i} style={{ backgroundColor: 'white', borderRadius: '10px', width: '300px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)', overflow: 'hidden' }}>
+              <img src={act.img} alt={act.title} style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+              <div style={{ padding: '1rem' }}>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>{act.title}</h3>
+                <p style={{ fontSize: '0.9rem', color: '#6b7280', marginBottom: '1rem' }}>{act.desc}</p>
+                <button style={{ padding: '0.6rem 1.2rem', backgroundColor: '#95d5b2', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>En savoir plus</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="galerie" style={{ padding: '4rem 1rem', textAlign: 'center', backgroundColor: '#edf6f9' }}>
+        <h2 style={{ fontSize: '2rem', marginBottom: '2rem' }}>Galerie Nature & Chevaux</h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
+          {[
+            'https://images.unsplash.com/photo-1508672019048-805c876b67e2',
+            'https://images.unsplash.com/photo-1503264116251-35a269479413',
+            'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6',
+            'https://images.unsplash.com/photo-1570129477492-45c003edd2be',
+            'https://images.unsplash.com/photo-1526403224-3a1be48a5567',
+            'https://images.unsplash.com/photo-1508610048659-a06dda06b5bb'
+          ].map((url, i) => (
+            <img key={i} src={url} alt={`Galerie ${i}`} style={{ width: '280px', height: '200px', objectFit: 'cover', borderRadius: '10px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" style={{ padding: '4rem 1rem', textAlign: 'center', backgroundColor: '#d8f3dc' }}>
+        <h2 style={{ fontSize: '2rem', marginBottom: '2rem' }}>Contact & Réservation</h2>
+        <p style={{ fontSize: '1rem', marginBottom: '2rem', color: '#374151' }}>Vous souhaitez en savoir plus sur nos activités ou réserver une séance ? Laissez-nous un message :</p>
+        {!formSent ? (
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', maxWidth: '400px', margin: '0 auto' }}>
+            <input type="text" placeholder="Votre nom" required style={{ width: '100%', padding: '0.8rem', borderRadius: '6px', border: '1px solid #ccc' }} />
+            <input type="email" placeholder="Votre email" required style={{ width: '100%', padding: '0.8rem', borderRadius: '6px', border: '1px solid #ccc' }} />
+            <textarea placeholder="Votre message" rows="5" required style={{ width: '100%', padding: '0.8rem', borderRadius: '6px', border: '1px solid #ccc' }}></textarea>
+            <button type="submit" style={{ padding: '0.8rem 1.5rem', backgroundColor: '#40916c', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Envoyer</button>
+          </form>
+        ) : (
+          <div style={{ backgroundColor: '#b7e4c7', padding: '1.5rem', borderRadius: '10px', maxWidth: '400px', margin: '0 auto', color: '#1b4332', fontWeight: 'bold' }}>
+            Merci pour votre message ! Nous vous répondrons rapidement.
+          </div>
+        )}
+      </section>
+
+      <footer style={{ backgroundColor: '#1f2937', color: '#d8f3dc', textAlign: 'center', padding: '2rem' }}>
+        <p>© 2025 Équin'& Sens — Tous droits réservés</p>
+        <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>Créé avec respect pour le vivant 🌿</p>
+      </footer>
+    </div>
+  );
+}
